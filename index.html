@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <!-- ============================================
+       Accessibilità Impossible
+       Serious Game Educativo sull'Accessibilità
+       Autore: Social3dartist - Emanuela Negri
+       ============================================ -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessibilità Impossible — Serious Game Educativo</title>
+  <meta name="description" content="Serious game educativo sull'accessibilità urbana. Rendi la città accessibile risolvendo problemi reali legati alla disabilità e alle barriere architettoniche.">
+  <meta name="author" content="Social3dartist - Emanuela Negri">
+  <meta name="keywords" content="accessibilità, disabilità, barriere architettoniche, serious game, educazione, inclusione">
+  <meta property="og:title" content="Accessibilità Impossible — Serious Game Educativo">
+  <meta property="og:description" content="Un gioco educativo per imparare a rendere la città accessibile a tutti.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0a0e1a">
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Foglio di stile principale -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============================================
+       SCHERMATA: MENÙ PRINCIPALE
+       ============================================ -->
+  <div id="menu-screen" class="screen active">
+    <div class="container">
+      
+      <!-- Intestazione del menù -->
+      <header class="menu-header">
+        <div class="logo-container">
+          <div class="logo-icon" aria-hidden="true">♿</div>
+          <h1 class="game-title">
+            Accessibilità
+            <br>
+            <span class="highlight">Impossible</span>
+          </h1>
+        </div>
+        <p class="game-subtitle">
+          Rendi la città accessibile. Un problema alla volta.
+        </p>
+        <p class="game-description">
+          Sei un progettista urbano con una missione: abbattere le barriere architettoniche 
+          e rendere la città vivibile per tutti. Affronta 5 scenari reali e scopri 
+          come l'accessibilità cambia la vita delle persone.
+        </p>
+      </header>
+
+      <!-- Griglia dei livelli selezionabili -->
+      <div class="levels-grid" id="levels-grid">
+        <!-- Le card dei livelli vengono generate dinamicamente da script.js -->
+      </div>
+
+      <!-- Footer del menù con info generali -->
+      <div class="menu-footer">
+        <p class="total-time">
+          Gioca con i tuoi tempi, nessuna fretta!
+        </p>
+        <p class="credits">
+          Creato da <strong>Social3dartist</strong> — Emanuela Negri
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ============================================
+       SCHERMATA: LIVELLO ATTIVO
+       ============================================ -->
+  <div id="level-screen" class="screen">
+    <div class="container">
+
+      <!-- Barra superiore: navigazione, timer, punteggio -->
+      <div class="level-topbar">
+        <button id="back-to-menu-btn" class="btn btn-ghost" aria-label="Torna al menù principale">
+          ← Menù
+        </button>
+        <div class="level-info">
+          <span id="level-badge" class="level-badge">Livello 1</span>
+          <span id="level-title-small" class="level-title-small"></span>
+        </div>
+        <div class="topbar-stats">
+          <div class="score-display">
+            <span class="score-icon" aria-hidden="true">⭐</span>
+            <span id="score-text">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SEZIONE: INTRODUZIONE LIVELLO ===== -->
+      <div id="level-intro" class="level-section">
+        <div class="intro-card glass-card">
+          <h2 id="intro-title" class="intro-title"></h2>
+          <p id="intro-narrative" class="intro-narrative"></p>
+          <button id="start-level-btn" class="btn btn-primary btn-large">
+            Inizia il livello →
+          </button>
+        </div>
+      </div>
+
+      <!-- ===== SEZIONE: GIOCO (scena + domande) ===== -->
+      <div id="level-game" class="level-section hidden">
+        <!-- Contenitore della scena SVG illustrata -->
+        <div class="scene-container" id="scene-container" aria-label="Illustrazione dello scenario">
+          <!-- La scena SVG viene iniettata dinamicamente da script.js -->
+        </div>
+        
+        <!-- Info sullo step corrente e domanda -->
+        <div class="step-info">
+          <p id="step-counter" class="step-counter"></p>
+          <h3 id="step-question" class="step-question"></h3>
+        </div>
+
+        <!-- Griglia delle opzioni cliccabili -->
+        <div class="options-grid" id="options-grid" role="list">
+          <!-- Le opzioni vengono generate dinamicamente da script.js -->
+        </div>
+      </div>
+
+      <!-- ===== SEZIONE: FEEDBACK DOPO OGNI SCELTA ===== -->
+      <div id="step-feedback" class="level-section hidden">
+        <div class="feedback-card glass-card" id="feedback-card">
+          <div class="feedback-icon" id="feedback-icon" aria-hidden="true"></div>
+          <h3 id="feedback-title" class="feedback-title"></h3>
+          <p id="feedback-text" class="feedback-text"></p>
+          <button id="next-step-btn" class="btn btn-primary">
+            Continua →
+          </button>
+        </div>
+      </div>
+
+      <!-- ===== SEZIONE: LIVELLO COMPLETATO ===== -->
+      <div id="level-complete" class="level-section hidden">
+        <div class="complete-card glass-card">
+          <div class="complete-icon" aria-hidden="true">🏆</div>
+          <h2 id="complete-title" class="complete-title">Livello completato!</h2>
+          
+          <!-- Punteggio del livello -->
+          <div class="level-score-display">
+            <span class="label">Punteggio livello:</span>
+            <span id="level-score" class="level-score-value">0</span>
+            <span class="label">/ 300</span>
+          </div>
+
+          <!-- Messaggio educativo finale -->
+          <div class="educational-message" id="educational-message">
+            <div class="quote-icon" aria-hidden="true">💡</div>
+            <p id="educational-text" class="educational-text"></p>
+          </div>
+
+          <!-- Pulsanti di navigazione -->
+          <div class="complete-actions">
+            <button id="menu-btn" class="btn btn-secondary">
+              ← Torna al menù
+            </button>
+            <button id="next-level-btn" class="btn btn-primary">
+              Livello successivo →
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ============================================
+       SCHERMATA: GIOCO COMPLETATO (tutti i livelli)
+       ============================================ -->
+  <div id="complete-screen" class="screen">
+    <div class="container">
+      <div class="final-card glass-card">
+        
+        <!-- Contenitore per effetto coriandoli -->
+        <div class="confetti-container" id="confetti-container" aria-hidden="true"></div>
+        
+        <div class="final-icon" aria-hidden="true">🎉</div>
+        <h1 class="final-title">Congratulazioni!</h1>
+        <p class="final-subtitle">
+          Hai completato tutti i livelli di<br>
+          <strong>Accessibilità Impossible!</strong>
+        </p>
+
+        <!-- Punteggio totale finale -->
+        <div class="final-score-display">
+          <span class="final-label">Punteggio totale</span>
+          <span id="total-score" class="total-score-value">0</span>
+          <span class="final-label">/ 1500</span>
+        </div>
+
+        <!-- Medaglia / grado ottenuto -->
+        <div id="final-rank" class="final-rank"></div>
+
+        <!-- Messaggio finale -->
+        <div class="final-message">
+          <p>
+            Ogni scelta che hai fatto qui rappresenta un passo verso 
+            una città più inclusiva e accessibile per tutti.
+          </p>
+          <p>
+            L'accessibilità non è un optional: è un diritto fondamentale.
+          </p>
+        </div>
+
+        <!-- Pulsanti finali -->
+        <div class="final-actions">
+          <button id="restart-btn" class="btn btn-primary btn-large">
+            🔄 Gioca ancora
+          </button>
+          <button id="final-menu-btn" class="btn btn-secondary">
+            ← Torna al menù
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Script principale del gioco -->
+  <script src="script.js"></script>
+
+</body>
+</html>
